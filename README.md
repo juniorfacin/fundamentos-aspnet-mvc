@@ -17,10 +17,4 @@ Certificado de conclusão do curso de Fundamentos do ASP.NET MVC:
 
 ![Certificado do curso](assets/certificado-fundamentos-aspnet-mvc.png)
 
-## Como executar
-
-1. Acesse a pasta do projeto: `cd src/MyFunctionalApp`  
-2. (Opcional) Aplique as migrations: `dotnet ef database update`  
-3. Execute a aplicação: `dotnet run`
-
 Este repositório é usado para **aprendizado**, referência pessoal e comprovação prática dos conceitos fundamentais de ASP.NET MVC.
