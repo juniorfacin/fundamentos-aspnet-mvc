@@ -1,0 +1,83 @@
+﻿@model MyFunctionalApp.Models.Student
+
+@{
+    ViewData["Title"] = "Detalhes do Aluno";
+}
+
+<div class="container mt-4">
+    <div class="row mb-3">
+        <div class="col">
+            <h1 class="display-6">Detalhes do Aluno</h1>
+            <p class="text-muted mb-0">
+                Informações completas do cadastro selecionado.
+            </p>
+        </div>
+        <div class="col-auto align-self-center">
+            <a asp-action="Index" class="btn btn-secondary btn-sm">
+                <i class="bi bi-arrow-left"></i> Voltar
+            </a>
+            <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-primary btn-sm ms-1">
+                <i class="bi bi-pencil-square"></i> Editar
+            </a>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-semibold">
+                        @Html.DisplayNameFor(model => model.Name)
+                    </label>
+                    <div class="form-control-plaintext border rounded px-3 py-2 bg-light">
+                        @Html.DisplayFor(model => model.Name)
+                    </div>
+                </div>
+
+                <div class="col-md-3 mb-3">
+                    <label class="form-label fw-semibold">
+                        @Html.DisplayNameFor(model => model.Birthday)
+                    </label>
+                    <div class="form-control-plaintext border rounded px-3 py-2 bg-light">
+                        @Html.DisplayFor(model => model.Birthday)
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <label class="form-label fw-semibold">
+                        @Html.DisplayNameFor(model => model.Active)
+                    </label>
+                    <div class="form-control-plaintext px-1 py-1">
+                        @if (Model.Active)
+                        {
+                            <span class="badge bg-success">Ativo</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Inativo</span>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-semibold">
+                        @Html.DisplayNameFor(model => model.Email)
+                    </label>
+                    <div class="form-control-plaintext border rounded px-3 py-2 bg-light">
+                        @Html.DisplayFor(model => model.Email)
+                    </div>
+                </div>
+
+                <div class="col-md-3 mb-3">
+                    <label class="form-label fw-semibold">
+                        @Html.DisplayNameFor(model => model.Evaluation)
+                    </label>
+                    <div class="form-control-plaintext border rounded px-3 py-2 bg-light">
+                        @Html.DisplayFor(model => model.Evaluation)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

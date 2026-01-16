@@ -1,0 +1,103 @@
+﻿@model MyFunctionalApp.Models.Student
+
+@{
+    ViewData["Title"] = "Excluir aluno";
+}
+
+<div class="container mt-4">
+    <div class="row mb-3">
+        <div class="col">
+            <h1 class="display-6">Excluir aluno</h1>
+            <p class="text-muted mb-0">
+                Esta ação é permanente. Confirme se deseja realmente excluir este cadastro.
+            </p>
+        </div>
+        <div class="col-auto align-self-center">
+            <a asp-action="Index" class="btn btn-secondary btn-sm">
+                <i class="bi bi-arrow-left"></i> Voltar
+            </a>
+        </div>
+    </div>
+
+    <div class="card border-danger shadow-sm">
+        <div class="card-header bg-danger text-white d-flex align-items-center">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            <span>Confirmação de exclusão</span>
+        </div>
+
+        <div class="card-body">
+            <p class="mb-3">
+                Tem certeza de que deseja excluir o aluno abaixo?
+            </p>
+
+            <div class="row mb-3">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-semibold">
+                        @Html.DisplayNameFor(model => model.Name)
+                    </label>
+                    <div class="form-control-plaintext border rounded px-3 py-2 bg-light">
+                        @Html.DisplayFor(model => model.Name)
+                    </div>
+                </div>
+
+                <div class="col-md-3 mb-3">
+                    <label class="form-label fw-semibold">
+                        @Html.DisplayNameFor(model => model.Birthday)
+                    </label>
+                    <div class="form-control-plaintext border rounded px-3 py-2 bg-light">
+                        @Html.DisplayFor(model => model.Birthday)
+                    </div>
+                </div>
+
+                <div class="col-md-3 mb-3">
+                    <label class="form-label fw-semibold">
+                        @Html.DisplayNameFor(model => model.Active)
+                    </label>
+                    <div class="form-control-plaintext px-1 py-1">
+                        @if (Model.Active)
+                        {
+                            <span class="badge bg-success">Ativo</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Inativo</span>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-0">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-semibold">
+                        @Html.DisplayNameFor(model => model.Email)
+                    </label>
+                    <div class="form-control-plaintext border rounded px-3 py-2 bg-light">
+                        @Html.DisplayFor(model => model.Email)
+                    </div>
+                </div>
+
+                <div class="col-md-3 mb-3">
+                    <label class="form-label fw-semibold">
+                        @Html.DisplayNameFor(model => model.Evaluation)
+                    </label>
+                    <div class="form-control-plaintext border rounded px-3 py-2 bg-light">
+                        @Html.DisplayFor(model => model.Evaluation)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-footer d-flex justify-content-between">
+            <form asp-action="Delete" class="mb-0">
+                <input type="hidden" asp-for="Id" />
+                <button type="submit" class="btn btn-danger">
+                    <i class="bi bi-trash me-1"></i> Excluir
+                </button>
+            </form>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="bi bi-x-circle me-1"></i> Cancelar
+            </a>
+        </div>
+    </div>
+</div>
