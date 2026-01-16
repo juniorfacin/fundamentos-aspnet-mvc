@@ -4,7 +4,7 @@ Projeto de estudos em **ASP.NET MVC**, focado em praticar a estrutura básica do
 
 Neste repositório foram trabalhados principalmente os seguintes tópicos:
 
-- Introdução ao ASP.NET MVC e padrão MVC (Model–View–Controller)
+- Introdução ao ASP.NET MVC
 - Controllers
 - Models
 - Views e sintaxe Razor
